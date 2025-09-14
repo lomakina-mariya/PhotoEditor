@@ -49,6 +49,11 @@ struct LoginView: View {
                     return
                 }
                 
+                if let passwordError = validatePassword(viewModel.password) {
+                    validationMessage = passwordError
+                    return
+                }
+                
                 viewModel.login()
             }) {
                 Text("Войти")
@@ -85,4 +90,25 @@ struct LoginView: View {
         let emailRegEx = #"^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"#
         return NSPredicate(format:"SELF MATCHES %@", emailRegEx).evaluate(with: email)
     }
+    
+    private func validatePassword(_ password: String) -> String? {
+            if password.count < 6 {
+                return "Пароль должен быть не меньше 6 символов"
+            }
+            
+            let uppercaseRegEx = ".*[A-Z]+.*"
+            let lowercaseRegEx = ".*[a-z]+.*"
+            let digitRegEx = ".*[0-9]+.*"
+            
+            if !NSPredicate(format: "SELF MATCHES %@", uppercaseRegEx).evaluate(with: password) {
+                return "Пароль должен содержать хотя бы одну заглавную букву"
+            }
+            if !NSPredicate(format: "SELF MATCHES %@", lowercaseRegEx).evaluate(with: password) {
+                return "Пароль должен содержать хотя бы одну строчную букву"
+            }
+            if !NSPredicate(format: "SELF MATCHES %@", digitRegEx).evaluate(with: password) {
+                return "Пароль должен содержать хотя бы одну цифру"
+            }
+            return nil
+        }
 }
