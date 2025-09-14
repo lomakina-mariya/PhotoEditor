@@ -10,6 +10,7 @@ import SwiftUI
 struct LoginView: View {
     @StateObject private var viewModel = LoginViewModel()
     @State private var showReset = false
+    @State private var validationMessage: String? = nil
     
     var body: some View {
         VStack(spacing: 16) {
@@ -41,6 +42,13 @@ struct LoginView: View {
             }
             
             Button(action: {
+                validationMessage = nil
+                
+                if !isValidEmail(viewModel.email) {
+                    validationMessage = "Введите корректный email"
+                    return
+                }
+                
                 viewModel.login()
             }) {
                 Text("Войти")
@@ -51,7 +59,11 @@ struct LoginView: View {
                     .cornerRadius(8)
             }
 
-            if let error = viewModel.errorMessage {
+            if let validationMessage {
+                Text(validationMessage)
+                    .foregroundColor(.red)
+                    .multilineTextAlignment(.center)
+            } else if let error = viewModel.errorMessage {
                 Text(error)
                     .foregroundColor(.red)
                     .multilineTextAlignment(.center)
@@ -67,5 +79,10 @@ struct LoginView: View {
             ScreenArcView()
             Text("Добро пожаловать! 🎉")
         }
+    }
+    
+    private func isValidEmail(_ email: String) -> Bool {
+        let emailRegEx = #"^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"#
+        return NSPredicate(format:"SELF MATCHES %@", emailRegEx).evaluate(with: email)
     }
 }
