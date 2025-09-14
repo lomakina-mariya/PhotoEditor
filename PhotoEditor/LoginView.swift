@@ -8,14 +8,15 @@
 import SwiftUI
 
 struct LoginView: View {
-   @StateObject private var viewModel = LoginViewModel()
-
+    @StateObject private var viewModel = LoginViewModel()
+    @State private var showReset = false
+    
     var body: some View {
         VStack(spacing: 16) {
             Text("Вход")
                 .font(.title)
                 .padding(.bottom, 20)
-
+            
             TextField("Email", text: $viewModel.email)
                 .textContentType(.emailAddress)
                 .keyboardType(.emailAddress)
@@ -23,17 +24,22 @@ struct LoginView: View {
                 .padding()
                 .background(Color(.secondarySystemBackground))
                 .cornerRadius(8)
-
+            
             SecureField("Пароль", text: $viewModel.password)
                 .textContentType(.password)
                 .padding()
                 .background(Color(.secondarySystemBackground))
                 .cornerRadius(8)
-
+            
+            Button("Забыли пароль?") {
+                showReset = true
+            }
+            .padding(.top, 8)
+            
             if viewModel.isLoading {
                 ProgressView()
             }
-
+            
             Button(action: {
                 viewModel.login()
             }) {
@@ -54,6 +60,9 @@ struct LoginView: View {
             Spacer()
         }
         .padding()
+        .sheet(isPresented: $showReset) {
+            PasswordResetView()
+        }
         .fullScreenCover(isPresented: $viewModel.isLoggedIn) {
             ScreenArcView()
             Text("Добро пожаловать! 🎉")
