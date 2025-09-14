@@ -34,4 +34,13 @@ final class AuthService {
     func signOut() throws {
         try Auth.auth().signOut()
     }
+    
+    func sendEmailVerification() async throws {
+        guard let user = Auth.auth().currentUser else {
+            throw NSError(domain: "AuthService",
+                          code: -1,
+                          userInfo: [NSLocalizedDescriptionKey: "Нет текущего пользователя"])
+        }
+        try await user.sendEmailVerification()
+    }
 }

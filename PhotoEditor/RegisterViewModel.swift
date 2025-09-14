@@ -34,6 +34,7 @@ final class RegisterViewModel: ObservableObject {
                 errorMessage = nil
                 _ = try await AuthService.shared.signUp(email: email, password: password)
                 isRegistered = true
+                try await AuthService.shared.sendEmailVerification()
             } catch let error as NSError {
                 if error.code == AuthErrorCode.emailAlreadyInUse.rawValue {
                     print("Такой email уже используется")
