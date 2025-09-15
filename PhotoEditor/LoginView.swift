@@ -10,7 +10,8 @@ import SwiftUI
 struct LoginView: View {
     @StateObject private var viewModel = LoginViewModel()
     @State private var showReset = false
-    @State private var validationMessage: String? = nil
+    @State private var validationEmailMessage: String? = nil
+    @State private var validationPasswordMessage: String? = nil
     
     var body: some View {
         VStack(spacing: 16) {
@@ -26,11 +27,30 @@ struct LoginView: View {
                 .background(Color(.secondarySystemBackground))
                 .cornerRadius(8)
             
+            if let validationEmailMessage {
+                Text(validationEmailMessage)
+                    .foregroundColor(.red)
+                    .font(.caption)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .multilineTextAlignment(.leading)
+            }
+            
             SecureField("Пароль", text: $viewModel.password)
                 .textContentType(.password)
                 .padding()
                 .background(Color(.secondarySystemBackground))
                 .cornerRadius(8)
+                .onChange(of: viewModel.password) { _ in
+                    validationPasswordMessage = dynamicPasswordError(viewModel.password)
+                }
+            
+            if let validationPasswordMessage {
+                Text(validationPasswordMessage)
+                    .foregroundColor(.red)
+                    .font(.caption)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .multilineTextAlignment(.leading)
+            }
             
             Button("Забыли пароль?") {
                 showReset = true
@@ -42,15 +62,10 @@ struct LoginView: View {
             }
             
             Button(action: {
-                validationMessage = nil
+                validationEmailMessage = nil
                 
                 if !isValidEmail(viewModel.email) {
-                    validationMessage = "Введите корректный email"
-                    return
-                }
-                
-                if let passwordError = validatePassword(viewModel.password) {
-                    validationMessage = passwordError
+                    validationEmailMessage = "Введите корректный email"
                     return
                 }
                 
@@ -64,16 +79,12 @@ struct LoginView: View {
                     .cornerRadius(8)
             }
 
-            if let validationMessage {
-                Text(validationMessage)
-                    .foregroundColor(.red)
-                    .multilineTextAlignment(.center)
-            } else if let error = viewModel.errorMessage {
+            if let error = viewModel.errorMessage {
                 Text(error)
                     .foregroundColor(.red)
                     .multilineTextAlignment(.center)
             }
-
+            
             Spacer()
         }
         .padding()
@@ -91,24 +102,36 @@ struct LoginView: View {
         return NSPredicate(format:"SELF MATCHES %@", emailRegEx).evaluate(with: email)
     }
     
-    private func validatePassword(_ password: String) -> String? {
-            if password.count < 6 {
-                return "Пароль должен быть не меньше 6 символов"
-            }
-            
-            let uppercaseRegEx = ".*[A-Z]+.*"
-            let lowercaseRegEx = ".*[a-z]+.*"
-            let digitRegEx = ".*[0-9]+.*"
-            
-            if !NSPredicate(format: "SELF MATCHES %@", uppercaseRegEx).evaluate(with: password) {
-                return "Пароль должен содержать хотя бы одну заглавную букву"
-            }
-            if !NSPredicate(format: "SELF MATCHES %@", lowercaseRegEx).evaluate(with: password) {
-                return "Пароль должен содержать хотя бы одну строчную букву"
-            }
-            if !NSPredicate(format: "SELF MATCHES %@", digitRegEx).evaluate(with: password) {
-                return "Пароль должен содержать хотя бы одну цифру"
-            }
-            return nil
+    private func dynamicPasswordError(_ password: String) -> String? {
+        guard password.count >= 3 else { return nil }
+        
+        if !containsUppercase(password) {
+            return "Пароль должен содержать хотя бы одну заглавную букву"
         }
+        if !containsLowercase(password) {
+            return "Пароль должен содержать хотя бы одну строчную букву"
+        }
+        if password.count < 6 {
+            return "Пароль должен быть не меньше 6 символов"
+        }
+        if !containsDigit(password) {
+            return "Пароль должен содержать хотя бы одну цифру"
+        }
+        return nil
+    }
+    
+    // MARK: - Проверка требований
+    private func containsUppercase(_ text: String) -> Bool {
+        let regex = ".*[A-Z]+.*"
+        return NSPredicate(format: "SELF MATCHES %@", regex).evaluate(with: text)
+    }
+    private func containsLowercase(_ text: String) -> Bool {
+        let regex = ".*[a-z]+.*"
+        return NSPredicate(format: "SELF MATCHES %@", regex).evaluate(with: text)
+    }
+    private func containsDigit(_ text: String) -> Bool {
+        let regex = ".*[0-9]+.*"
+        return NSPredicate(format: "SELF MATCHES %@", regex).evaluate(with: text)
+    }
 }
+
