@@ -1,5 +1,5 @@
 //
-//   PasswordResetViewModel.swift
+//  PasswordResetViewModel.swift
 //  PhotoEditor
 //
 //  Created by Mariya on 15.09.2025.
