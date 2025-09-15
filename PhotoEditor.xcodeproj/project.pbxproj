@@ -7,8 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		5D5FBACE2E78CEE800C9BDB2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5D5FBAC62E78CEE800C9BDB2 /* Assets.xcassets */; };
-		5D5FBACF2E78CEE800C9BDB2 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5D5FBAB62E78CEE800C9BDB2 /* Preview Assets.xcassets */; };
 		5D5FBAD02E78CEE800C9BDB2 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5D5FBAC92E78CEE800C9BDB2 /* GoogleService-Info.plist */; };
 		5D5FBAD12E78CEE800C9BDB2 /* AddTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBABD2E78CEE800C9BDB2 /* AddTextView.swift */; };
 		5D5FBAD22E78CEE800C9BDB2 /* MainEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBABF2E78CEE800C9BDB2 /* MainEditorView.swift */; };
@@ -21,13 +19,9 @@
 		5D5FBAD92E78CEE800C9BDB2 /* EditTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBABE2E78CEE800C9BDB2 /* EditTextView.swift */; };
 		5D5FBADA2E78CEE800C9BDB2 /* PasswordResetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBAC32E78CEE800C9BDB2 /* PasswordResetView.swift */; };
 		5D5FBADB2E78CEE800C9BDB2 /* PhotoPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBAAE2E78CEE800C9BDB2 /* PhotoPicker.swift */; };
-		5D5FBADC2E78CEE800C9BDB2 /* ImageFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBAB32E78CEE800C9BDB2 /* ImageFilter.swift */; };
-		5D5FBADD2E78CEE800C9BDB2 /* PhotoEditorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBACA2E78CEE800C9BDB2 /* PhotoEditorApp.swift */; };
 		5D5FBADE2E78CEE800C9BDB2 /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBAB82E78CEE800C9BDB2 /* LoginViewModel.swift */; };
 		5D5FBADF2E78CEE800C9BDB2 /* RectangleButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBACB2E78CEE800C9BDB2 /* RectangleButtonView.swift */; };
-		5D5FBAE02E78CEE800C9BDB2 /* AppFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBAB22E78CEE800C9BDB2 /* AppFont.swift */; };
 		5D5FBAE12E78CEE800C9BDB2 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBAC42E78CEE800C9BDB2 /* RegisterView.swift */; };
-		5D5FBAE32E78CEE800C9BDB2 /* TextOverlayModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBAB42E78CEE800C9BDB2 /* TextOverlayModel.swift */; };
 		5D5FBAE42E78CEE800C9BDB2 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBAC22E78CEE800C9BDB2 /* LoginView.swift */; };
 		5D5FBAE52E78CEE800C9BDB2 /* ScreenArcView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBACC2E78CEE800C9BDB2 /* ScreenArcView.swift */; };
 		5D5FBAE62E78CEE800C9BDB2 /* CustomTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBAC82E78CEE800C9BDB2 /* CustomTextField.swift */; };
@@ -41,10 +35,6 @@
 		5D5FBAAD2E78CEE800C9BDB2 /* DrawingCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawingCanvas.swift; sourceTree = "<group>"; };
 		5D5FBAAE2E78CEE800C9BDB2 /* PhotoPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoPicker.swift; sourceTree = "<group>"; };
 		5D5FBAB02E78CEE800C9BDB2 /* Ext+UIImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Ext+UIImage.swift"; sourceTree = "<group>"; };
-		5D5FBAB22E78CEE800C9BDB2 /* AppFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFont.swift; sourceTree = "<group>"; };
-		5D5FBAB32E78CEE800C9BDB2 /* ImageFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageFilter.swift; sourceTree = "<group>"; };
-		5D5FBAB42E78CEE800C9BDB2 /* TextOverlayModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextOverlayModel.swift; sourceTree = "<group>"; };
-		5D5FBAB62E78CEE800C9BDB2 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		5D5FBAB82E78CEE800C9BDB2 /* LoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
 		5D5FBAB92E78CEE800C9BDB2 /* MainEditorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainEditorViewModel.swift; sourceTree = "<group>"; };
 		5D5FBABA2E78CEE800C9BDB2 /* PasswordResetViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordResetViewModel.swift; sourceTree = "<group>"; };
@@ -56,10 +46,8 @@
 		5D5FBAC22E78CEE800C9BDB2 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		5D5FBAC32E78CEE800C9BDB2 /* PasswordResetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordResetView.swift; sourceTree = "<group>"; };
 		5D5FBAC42E78CEE800C9BDB2 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
-		5D5FBAC62E78CEE800C9BDB2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5D5FBAC82E78CEE800C9BDB2 /* CustomTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTextField.swift; sourceTree = "<group>"; };
 		5D5FBAC92E78CEE800C9BDB2 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
-		5D5FBACA2E78CEE800C9BDB2 /* PhotoEditorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEditorApp.swift; sourceTree = "<group>"; };
 		5D5FBACB2E78CEE800C9BDB2 /* RectangleButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RectangleButtonView.swift; sourceTree = "<group>"; };
 		5D5FBACC2E78CEE800C9BDB2 /* ScreenArcView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenArcView.swift; sourceTree = "<group>"; };
 		5D5FBAED2E78D04300C9BDB2 /* GlobalAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalAlert.swift; sourceTree = "<group>"; };
@@ -86,6 +74,26 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
+		5D5FBAEF2E78D94400C9BDB2 /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		5D5FBAF42E78D9C000C9BDB2 /* Resources */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		5D5FBB022E78DA8B00C9BDB2 /* Models */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Models;
+			sourceTree = "<group>";
+		};
+		5D5FBB0B2E78DD2F00C9BDB2 /* Preview Content */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -103,6 +111,9 @@
 		5D5FBAAF2E78CEE800C9BDB2 /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				5D5FBAC82E78CEE800C9BDB2 /* CustomTextField.swift */,
+				5D5FBACB2E78CEE800C9BDB2 /* RectangleButtonView.swift */,
+				5D5FBACC2E78CEE800C9BDB2 /* ScreenArcView.swift */,
 				5D5FBAAC2E78CEE800C9BDB2 /* CameraPicker.swift */,
 				5D5FBAAD2E78CEE800C9BDB2 /* DrawingCanvas.swift */,
 				5D5FBAAE2E78CEE800C9BDB2 /* PhotoPicker.swift */,
@@ -117,24 +128,6 @@
 				5D5FBAB02E78CEE800C9BDB2 /* Ext+UIImage.swift */,
 			);
 			path = Extensions;
-			sourceTree = "<group>";
-		};
-		5D5FBAB52E78CEE800C9BDB2 /* Models */ = {
-			isa = PBXGroup;
-			children = (
-				5D5FBAB22E78CEE800C9BDB2 /* AppFont.swift */,
-				5D5FBAB32E78CEE800C9BDB2 /* ImageFilter.swift */,
-				5D5FBAB42E78CEE800C9BDB2 /* TextOverlayModel.swift */,
-			);
-			path = Models;
-			sourceTree = "<group>";
-		};
-		5D5FBAB72E78CEE800C9BDB2 /* Preview Content */ = {
-			isa = PBXGroup;
-			children = (
-				5D5FBAB62E78CEE800C9BDB2 /* Preview Assets.xcassets */,
-			);
-			path = "Preview Content";
 			sourceTree = "<group>";
 		};
 		5D5FBABC2E78CEE800C9BDB2 /* ViewModels */ = {
@@ -173,18 +166,16 @@
 		5D5FBACD2E78CEE800C9BDB2 /* PhotoEditor */ = {
 			isa = PBXGroup;
 			children = (
-				5D5FBAAF2E78CEE800C9BDB2 /* Components */,
-				5D5FBAB12E78CEE800C9BDB2 /* Extensions */,
-				5D5FBAB52E78CEE800C9BDB2 /* Models */,
-				5D5FBAB72E78CEE800C9BDB2 /* Preview Content */,
+				5D5FBB0B2E78DD2F00C9BDB2 /* Preview Content */,
+				5D5FBAC92E78CEE800C9BDB2 /* GoogleService-Info.plist */,
+				5D5FBAEF2E78D94400C9BDB2 /* App */,
+				5D5FBB022E78DA8B00C9BDB2 /* Models */,
 				5D5FBABC2E78CEE800C9BDB2 /* ViewModels */,
 				5D5FBAC52E78CEE800C9BDB2 /* Views */,
-				5D5FBAC62E78CEE800C9BDB2 /* Assets.xcassets */,
-				5D5FBAC82E78CEE800C9BDB2 /* CustomTextField.swift */,
-				5D5FBAC92E78CEE800C9BDB2 /* GoogleService-Info.plist */,
-				5D5FBACA2E78CEE800C9BDB2 /* PhotoEditorApp.swift */,
-				5D5FBACB2E78CEE800C9BDB2 /* RectangleButtonView.swift */,
-				5D5FBACC2E78CEE800C9BDB2 /* ScreenArcView.swift */,
+				5D5FBAAF2E78CEE800C9BDB2 /* Components */,
+				5D5FBAB12E78CEE800C9BDB2 /* Extensions */,
+				5D5FBAF42E78D9C000C9BDB2 /* Resources */,
+				5D5FBAE82E78CF1400C9BDB2 /* Services */,
 			);
 			path = PhotoEditor;
 			sourceTree = "<group>";
@@ -194,7 +185,6 @@
 			children = (
 				5D5FBACD2E78CEE800C9BDB2 /* PhotoEditor */,
 				5DC295BD2E771538005B3DFC /* Products */,
-				5D5FBAE82E78CF1400C9BDB2 /* Services */,
 			);
 			sourceTree = "<group>";
 		};
@@ -220,6 +210,12 @@
 			buildRules = (
 			);
 			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5D5FBAEF2E78D94400C9BDB2 /* App */,
+				5D5FBAF42E78D9C000C9BDB2 /* Resources */,
+				5D5FBB022E78DA8B00C9BDB2 /* Models */,
+				5D5FBB0B2E78DD2F00C9BDB2 /* Preview Content */,
 			);
 			name = PhotoEditor;
 			packageProductDependencies = (
@@ -271,8 +267,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5D5FBACE2E78CEE800C9BDB2 /* Assets.xcassets in Resources */,
-				5D5FBACF2E78CEE800C9BDB2 /* Preview Assets.xcassets in Resources */,
 				5D5FBAD02E78CEE800C9BDB2 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -296,13 +290,9 @@
 				5D5FBAD92E78CEE800C9BDB2 /* EditTextView.swift in Sources */,
 				5D5FBADA2E78CEE800C9BDB2 /* PasswordResetView.swift in Sources */,
 				5D5FBADB2E78CEE800C9BDB2 /* PhotoPicker.swift in Sources */,
-				5D5FBADC2E78CEE800C9BDB2 /* ImageFilter.swift in Sources */,
-				5D5FBADD2E78CEE800C9BDB2 /* PhotoEditorApp.swift in Sources */,
 				5D5FBADE2E78CEE800C9BDB2 /* LoginViewModel.swift in Sources */,
 				5D5FBADF2E78CEE800C9BDB2 /* RectangleButtonView.swift in Sources */,
-				5D5FBAE02E78CEE800C9BDB2 /* AppFont.swift in Sources */,
 				5D5FBAE12E78CEE800C9BDB2 /* RegisterView.swift in Sources */,
-				5D5FBAE32E78CEE800C9BDB2 /* TextOverlayModel.swift in Sources */,
 				5D5FBAE42E78CEE800C9BDB2 /* LoginView.swift in Sources */,
 				5D5FBAE52E78CEE800C9BDB2 /* ScreenArcView.swift in Sources */,
 				5D5FBAE62E78CEE800C9BDB2 /* CustomTextField.swift in Sources */,
