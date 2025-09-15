@@ -15,7 +15,7 @@ struct ImageFilter: Identifiable {
     let name: String
     let filter: CIFilter?
     let displayName: String
-    
+    var thumbnail: UIImage? = nil
 }
 
 

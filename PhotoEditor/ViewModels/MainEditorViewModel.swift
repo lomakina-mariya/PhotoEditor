@@ -44,18 +44,36 @@ class MainEditorViewModel: ObservableObject {
         guard let image = image else { return }
         selectedFilter = filter
         
-        guard let ciFilter = filter.filter else {
+        guard filter.filter != nil else {
             filteredImage = image
             return
         }
         
-        let ciImage = CIImage(image: image)
+        let ciImage = CIImage(image: image.normalized())
         filter.filter?.setValue(ciImage, forKey: kCIInputImageKey)
         
         if let outputImage = filter.filter?.outputImage,
            let cgImage = context.createCGImage(outputImage, from: outputImage.extent) {
             filteredImage = UIImage(cgImage: cgImage)
         }
+    }
+    
+    func generateThumbnail(for filter: ImageFilter, size: CGSize = CGSize(width: 60, height: 60)) -> UIImage? {
+        guard let image = image else { return nil }
+        let ciImage = CIImage(image: image.normalized())
+        
+        guard let ciFilter = filter.filter else {
+            return image.resize(to: size)
+        }
+        
+        ciFilter.setValue(ciImage, forKey: kCIInputImageKey)
+        if let output = ciFilter.outputImage,
+           let cgImage = context.createCGImage(output, from: output.extent) {
+            let uiImage = UIImage(cgImage: cgImage)
+            return uiImage.resize(to: size)
+        }
+        
+        return nil
     }
 }
 

@@ -15,6 +15,7 @@ struct MainEditorView: View {
     
     @State private var newText: String = ""
     @State private var showAddTextSheet: Bool = false
+    @State private var filters: [ImageFilter] = availableFilters
     
     var body: some View {
         NavigationView {
@@ -26,10 +27,14 @@ struct MainEditorView: View {
                         Image(uiImage: filtered)
                             .resizable()
                             .scaledToFit()
+                            .padding(20)
+                            .cornerRadius(10)
                     } else if let image = viewModel.image {
                         Image(uiImage: image)
                             .resizable()
                             .scaledToFit()
+                            .padding(20)
+                            .cornerRadius(20)
                     } else {
                         Text("Выберите изображение")
                             .foregroundColor(.secondary)
@@ -84,34 +89,71 @@ struct MainEditorView: View {
                 .animation(.spring(), value: viewModel.rotation)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 
+                HStack(spacing: 40) {
+                    Button(action: { viewModel.showPhotoPicker = true }) {
+                        Image(systemName: "photo")
+                            .font(.system(size: 40))
+                        Text("Галерея")
+                            .font(.headline)
+                            .bold()
+                    }
+                    .foregroundColor(.black)
+                    .padding()
+                    
+                    Button(action: { viewModel.showCamera = true }) {
+                        Image(systemName: "camera")
+                            .font(.system(size: 40))
+                        Text("Камера")
+                            .font(.headline)
+                            .bold()
+                    }
+                    .foregroundColor(.black)
+                    .padding()
+                }
+                
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 10) {
-                        ForEach(availableFilters) { filter in
+                    HStack(spacing: 20) {
+                        ForEach(filters.indices, id: \.self) { index in
+                            let filter = filters[index]
+                            let thumbnail = filter.thumbnail ?? viewModel.generateThumbnail(for: filter)
                             Button(action: {
-                                viewModel.selectedFilter = filter
                                 viewModel.applyFilter(filter)
                             }) {
-                                Text(filter.displayName)
-                                    .padding(8)
-                                    .background(viewModel.selectedFilter?.id == filter.id ? Color.blue.opacity(0.3) : Color.gray.opacity(0.1))
-                                    .cornerRadius(8)
+                                VStack {
+                                    if let thumb = thumbnail {
+                                        Image(uiImage: thumb)
+                                            .resizable()
+                                            .frame(width: 60, height: 60)
+                                            .cornerRadius(8)
+                                            .overlay(
+                                                RoundedRectangle(cornerRadius: 8)
+                                                    .stroke(viewModel.selectedFilter?.id == filter.id ? Color.blue : Color.clear, lineWidth: 2)
+                                            )
+                                    }
+                                    Text(filter.displayName)
+                                        .font(.headline)
+                                }
                             }
                         }
                     }
+                    .padding(20)
                     .padding(.horizontal)
+                }
+                .onChange(of: viewModel.image) { newImage in
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        var newFilters = availableFilters
+                        for i in newFilters.indices {
+                            newFilters[i].thumbnail = viewModel.generateThumbnail(for: newFilters[i])
+                        }
+                        DispatchQueue.main.async {
+                            self.filters = newFilters
+                            viewModel.filteredImage = newImage
+                            viewModel.selectedFilter = filters.first
+                        }
+                    }
                 }
                 
                 Spacer()
-                
-                HStack(spacing: 15) {
-                    Button(action: { viewModel.showPhotoPicker = true }) {
-                        Label("Галерея", systemImage: "photo")
-                    }
-                    
-                    Button(action: { viewModel.showCamera = true }) {
-                        Label("Камера", systemImage: "camera")
-                    }
-                }
                 
                 HStack(spacing: 15) {
                     Button(action: { showAddTextSheet = true }) {
@@ -124,7 +166,7 @@ struct MainEditorView: View {
                             viewModel.canvasView.drawing = PKDrawing()
                             viewModel.textOverlays.removeAll()
                             viewModel.filteredImage = viewModel.image
-                            viewModel.selectedFilter = availableFilters.first
+                            viewModel.selectedFilter = filters.first
                         }) {
                             Label("Сброс", systemImage: "arrow.counterclockwise")
                         }
