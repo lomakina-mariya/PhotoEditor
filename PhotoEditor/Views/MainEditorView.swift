@@ -6,46 +6,71 @@
 //
 
 import SwiftUI
+import PencilKit
+
 struct MainEditorView: View {
     @StateObject private var viewModel = MainEditorViewModel()
     private let minScale: CGFloat = 0.5
     private let maxScale: CGFloat = 3.0
+    
+    @State private var newText: String = ""
+    @State private var showAddTextSheet: Bool = false
     
     var body: some View {
         NavigationView {
             VStack {
                 Spacer()
                 
-                if let image = viewModel.image {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFit()
-                        .scaleEffect(viewModel.scale)
-                        .rotationEffect(viewModel.rotation)
-                        .gesture(
-                            SimultaneousGesture(
-                                MagnificationGesture()
+                ZStack {
+                    if let image = viewModel.image {
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFit()
+                    } else {
+                        Text("Выберите изображение")
+                            .foregroundColor(.secondary)
+                    }
+                    
+                    DrawingCanvas(canvasView: $viewModel.canvasView)
+                        .allowsHitTesting(true)
+                    
+                    ForEach(viewModel.textOverlays) { overlay in
+                        Text(overlay.text)
+                            .font(.custom(overlay.font.fontName, size: overlay.font.pointSize))
+                            .foregroundColor(Color(overlay.color))
+                            .position(overlay.position)
+                            .gesture(
+                                DragGesture()
                                     .onChanged { value in
-                                        let newScale = viewModel.scale * value
-                                        viewModel.scale = min(max(newScale, minScale), maxScale)
-                                    },
-                                RotationGesture()
-                                    .onChanged { angle in
-                                        viewModel.updateRotation(angle)
+                                        if let index = viewModel.textOverlays.firstIndex(where: { $0.id == overlay.id }) {
+                                            viewModel.textOverlays[index].position = value.location
+                                        }
                                     }
                             )
-                        )
-                        .padding()
-                        .animation(.spring(), value: viewModel.scale)
-                        .animation(.spring(), value: viewModel.rotation)
-                } else {
-                    Text("Выберите изображение")
-                        .foregroundColor(.secondary)
+                    }
                 }
+                .gesture(
+                    SimultaneousGesture(
+                        MagnificationGesture()
+                            .onChanged { value in
+                                let newScale = viewModel.scale * value
+                                viewModel.scale = min(max(newScale, minScale), maxScale)
+                            },
+                        RotationGesture()
+                            .onChanged { angle in
+                                viewModel.rotation = angle
+                            }
+                    )
+                )
+                .scaleEffect(viewModel.scale)
+                .rotationEffect(viewModel.rotation)
+                .animation(.spring(), value: viewModel.scale)
+                .animation(.spring(), value: viewModel.rotation)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
                 
                 Spacer()
                 
-                HStack(spacing: 20) {
+                HStack(spacing: 15) {
                     Button(action: { viewModel.showPhotoPicker = true }) {
                         Label("Галерея", systemImage: "photo")
                     }
@@ -53,9 +78,19 @@ struct MainEditorView: View {
                     Button(action: { viewModel.showCamera = true }) {
                         Label("Камера", systemImage: "camera")
                     }
+                }
+                
+                HStack(spacing: 15) {
+                    Button(action: { showAddTextSheet = true }) {
+                        Label("Добавить текст", systemImage: "pencil.tip")
+                    }
                     
                     if viewModel.hasImage {
-                        Button(action: { viewModel.resetTransform() }) {
+                        Button(action: {
+                            viewModel.resetTransform()
+                            viewModel.canvasView.drawing = PKDrawing()
+                            viewModel.textOverlays.removeAll()
+                        }) {
                             Label("Сброс", systemImage: "arrow.counterclockwise")
                         }
                     }
@@ -70,9 +105,38 @@ struct MainEditorView: View {
             .sheet(isPresented: $viewModel.showCamera) {
                 CameraPicker(image: $viewModel.image)
             }
+            .sheet(isPresented: $showAddTextSheet) {
+                VStack(spacing: 20) {
+                    Text("Введите текст")
+                        .font(.headline)
+                    TextField("Новый текст", text: $newText)
+                        .textFieldStyle(RoundedBorderTextFieldStyle())
+                        .padding()
+                    Button("Добавить") {
+                        if let _ = viewModel.image {
+                            let overlay = TextOverlayModel(
+                                text: newText,
+                                position: CGPoint(x: UIScreen.main.bounds.width/2,
+                                                  y: UIScreen.main.bounds.height/3),
+                                font: UIFont.systemFont(ofSize: 24),
+                                color: .black
+                            )
+                            viewModel.textOverlays.append(overlay)
+                        }
+                        newText = ""
+                        showAddTextSheet = false
+                    }
+                    Button("Отмена") {
+                        newText = ""
+                        showAddTextSheet = false
+                    }
+                }
+                .padding()
+            }
         }
     }
 }
+
 
 #Preview {
     MainEditorView()

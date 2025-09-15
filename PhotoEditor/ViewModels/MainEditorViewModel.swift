@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftUI
+import PencilKit
 
 class MainEditorViewModel: ObservableObject {
     
@@ -15,6 +16,8 @@ class MainEditorViewModel: ObservableObject {
     @Published var rotation: Angle = .zero
     @Published var showPhotoPicker = false
     @Published var showCamera = false
+    @Published var textOverlays: [TextOverlayModel] = []
+    @Published var canvasView = PKCanvasView()
     var hasImage: Bool { image != nil }
     
 
