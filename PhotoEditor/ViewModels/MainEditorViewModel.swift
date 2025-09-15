@@ -18,6 +18,7 @@ class MainEditorViewModel: ObservableObject {
     @Published var showCamera = false
     @Published var textOverlays: [TextOverlayModel] = []
     @Published var canvasView = PKCanvasView()
+    @Published var selectedTextOverlay: TextOverlayModel? = nil
     var hasImage: Bool { image != nil }
     
 

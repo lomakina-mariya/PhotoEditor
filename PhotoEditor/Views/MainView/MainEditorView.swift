@@ -34,19 +34,24 @@ struct MainEditorView: View {
                     DrawingCanvas(canvasView: $viewModel.canvasView)
                         .allowsHitTesting(true)
                     
-                    ForEach(viewModel.textOverlays) { overlay in
+                    ForEach(viewModel.textOverlays.indices, id: \.self) { index in
+                        let overlayBinding = $viewModel.textOverlays[index]
+                        let overlay = overlayBinding.wrappedValue
+                        
                         Text(overlay.text)
-                            .font(.custom(overlay.font.fontName, size: overlay.font.pointSize))
+                            .font(.custom(overlay.font.fontName,
+                                          size: overlay.font.pointSize))
                             .foregroundColor(Color(overlay.color))
                             .position(overlay.position)
                             .gesture(
                                 DragGesture()
                                     .onChanged { value in
-                                        if let index = viewModel.textOverlays.firstIndex(where: { $0.id == overlay.id }) {
-                                            viewModel.textOverlays[index].position = value.location
-                                        }
+                                        overlayBinding.wrappedValue.position = value.location
                                     }
                             )
+                            .onTapGesture {
+                                viewModel.selectedTextOverlay = overlay
+                            }
                     }
                 }
                 .gesture(
@@ -106,37 +111,32 @@ struct MainEditorView: View {
                 CameraPicker(image: $viewModel.image)
             }
             .sheet(isPresented: $showAddTextSheet) {
-                VStack(spacing: 20) {
-                    Text("Введите текст")
-                        .font(.headline)
-                    TextField("Новый текст", text: $newText)
-                        .textFieldStyle(RoundedBorderTextFieldStyle())
-                        .padding()
-                    Button("Добавить") {
-                        if let _ = viewModel.image {
-                            let overlay = TextOverlayModel(
-                                text: newText,
-                                position: CGPoint(x: UIScreen.main.bounds.width/2,
-                                                  y: UIScreen.main.bounds.height/3),
-                                font: UIFont.systemFont(ofSize: 24),
-                                color: .black
-                            )
-                            viewModel.textOverlays.append(overlay)
-                        }
-                        newText = ""
-                        showAddTextSheet = false
-                    }
-                    Button("Отмена") {
-                        newText = ""
-                        showAddTextSheet = false
+                AddTextView(text: $newText) { addedText in
+                    if let _ = viewModel.image {
+                        let overlay = TextOverlayModel(
+                            text: addedText,
+                            position: CGPoint(x: UIScreen.main.bounds.width / 2,
+                                              y: UIScreen.main.bounds.height / 3),
+                            font: UIFont.systemFont(ofSize: 24),
+                            color: .black
+                        )
+                        viewModel.textOverlays.append(overlay)
                     }
                 }
-                .padding()
+            }
+            .sheet(item: $viewModel.selectedTextOverlay) { overlay in
+                EditTextView(overlay: binding(for: overlay))
             }
         }
     }
+    
+    private func binding(for overlay: TextOverlayModel) -> Binding<TextOverlayModel> {
+        guard let index = viewModel.textOverlays.firstIndex(where: { $0.id == overlay.id }) else {
+            fatalError("Overlay not found")
+        }
+        return $viewModel.textOverlays[index]
+    }
 }
-
 
 #Preview {
     MainEditorView()
