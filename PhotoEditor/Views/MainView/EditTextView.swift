@@ -50,6 +50,23 @@ struct EditTextView: View {
                     Text("Угол: \(Int(overlay.rotation.degrees))°")
                 }
                 
+                Section(header: Text("Шрифт")) {
+                    Picker("Выберите шрифт", selection: Binding(
+                        get: {
+                            overlay.fontStyle
+                        },
+                        set: { newStyle in
+                            overlay.fontStyle = newStyle
+                            overlay.font = newStyle.toUIFont(size: overlay.font.pointSize)
+                        }
+                    )) {
+                        ForEach(AppFont.allCases) { style in
+                            Text(style.rawValue).tag(style)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                }
+                
             }
             .navigationTitle("Редактирование")
             .toolbar {

@@ -15,5 +15,6 @@ struct TextOverlayModel: Identifiable {
     var font: UIFont
     var color: UIColor
     var rotation: Angle = .zero
+    var fontStyle: AppFont = .system
 }
 
