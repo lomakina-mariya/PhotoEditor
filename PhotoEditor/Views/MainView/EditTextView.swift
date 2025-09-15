@@ -38,6 +38,18 @@ struct EditTextView: View {
                                     }
                                 ))
                 }
+                
+                Section(header: Text("Поворот")) {
+                    Slider(value: Binding(
+                        get: { overlay.rotation.degrees },
+                        set: { newValue in
+                            overlay.rotation = .degrees(newValue)
+                        }
+                    ), in: -180...180, step: 1)
+                    
+                    Text("Угол: \(Int(overlay.rotation.degrees))°")
+                }
+                
             }
             .navigationTitle("Редактирование")
             .toolbar {

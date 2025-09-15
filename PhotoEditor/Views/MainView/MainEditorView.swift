@@ -43,10 +43,17 @@ struct MainEditorView: View {
                                           size: overlay.font.pointSize))
                             .foregroundColor(Color(overlay.color))
                             .position(overlay.position)
+                            .rotationEffect(overlay.rotation)
                             .gesture(
                                 DragGesture()
                                     .onChanged { value in
                                         overlayBinding.wrappedValue.position = value.location
+                                    }
+                            )
+                            .simultaneousGesture(           
+                                RotationGesture()
+                                    .onChanged { angle in
+                                        overlayBinding.wrappedValue.rotation = angle
                                     }
                             )
                             .onTapGesture {
