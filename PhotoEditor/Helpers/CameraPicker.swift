@@ -7,7 +7,6 @@
 
 import Foundation
 import SwiftUI
-//import UIKit
 
 struct CameraPicker: UIViewControllerRepresentable {
     @Binding var image: UIImage?

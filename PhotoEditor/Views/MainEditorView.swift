@@ -8,13 +8,14 @@
 import SwiftUI
 struct MainEditorView: View {
     @StateObject private var viewModel = MainEditorViewModel()
+    private let minScale: CGFloat = 0.5
+    private let maxScale: CGFloat = 3.0
     
     var body: some View {
         NavigationView {
             VStack {
                 Spacer()
                 
-                // Отображение изображения
                 if let image = viewModel.image {
                     Image(uiImage: image)
                         .resizable()
@@ -25,7 +26,8 @@ struct MainEditorView: View {
                             SimultaneousGesture(
                                 MagnificationGesture()
                                     .onChanged { value in
-                                        viewModel.updateScale(value)
+                                        let newScale = viewModel.scale * value
+                                        viewModel.scale = min(max(newScale, minScale), maxScale)
                                     },
                                 RotationGesture()
                                     .onChanged { angle in
@@ -34,6 +36,8 @@ struct MainEditorView: View {
                             )
                         )
                         .padding()
+                        .animation(.spring(), value: viewModel.scale)
+                        .animation(.spring(), value: viewModel.rotation)
                 } else {
                     Text("Выберите изображение")
                         .foregroundColor(.secondary)
@@ -41,7 +45,6 @@ struct MainEditorView: View {
                 
                 Spacer()
                 
-                // Кнопки управления
                 HStack(spacing: 20) {
                     Button(action: { viewModel.showPhotoPicker = true }) {
                         Label("Галерея", systemImage: "photo")
