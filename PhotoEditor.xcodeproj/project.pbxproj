@@ -264,6 +264,8 @@
 				DEVELOPMENT_TEAM = VBM5FN3M6N;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Приложение использует камеру для съемки фотографий";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Приложение использует фото для редактирования изображений";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -298,6 +300,8 @@
 				DEVELOPMENT_TEAM = VBM5FN3M6N;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Приложение использует камеру для съемки фотографий";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Приложение использует фото для редактирования изображений";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

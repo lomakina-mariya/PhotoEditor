@@ -10,6 +10,7 @@ import SwiftUI
 import PencilKit
 import CoreImage
 import CoreImage.CIFilterBuiltins
+import Photos
 
 class MainEditorViewModel: ObservableObject {
     
@@ -74,6 +75,22 @@ class MainEditorViewModel: ObservableObject {
         }
         
         return nil
+    }
+    
+    func saveToPhotos(_ image: UIImage) {
+        PHPhotoLibrary.requestAuthorization { status in
+            guard status == .authorized else { return }
+            
+            PHPhotoLibrary.shared().performChanges({
+                PHAssetChangeRequest.creationRequestForAsset(from: image)
+            }) { success, error in
+                if success {
+                    print("Изображение сохранено в фотопоток ✅")
+                } else {
+                    print("Ошибка сохранения: \(error?.localizedDescription ?? "неизвестная")")
+                }
+            }
+        }
     }
 }
 

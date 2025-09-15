@@ -16,6 +16,7 @@ struct MainEditorView: View {
     @State private var newText: String = ""
     @State private var showAddTextSheet: Bool = false
     @State private var filters: [ImageFilter] = availableFilters
+    @State private var showShareSheet = false
     
     var body: some View {
         NavigationView {
@@ -59,7 +60,7 @@ struct MainEditorView: View {
                                         overlayBinding.wrappedValue.position = value.location
                                     }
                             )
-                            .simultaneousGesture(           
+                            .simultaneousGesture(
                                 RotationGesture()
                                     .onChanged { angle in
                                         overlayBinding.wrappedValue.rotation = angle
@@ -159,6 +160,7 @@ struct MainEditorView: View {
                     Button(action: { showAddTextSheet = true }) {
                         Label("Добавить текст", systemImage: "pencil.tip")
                     }
+                    .foregroundColor(.black)
                     
                     if viewModel.hasImage {
                         Button(action: {
@@ -198,6 +200,41 @@ struct MainEditorView: View {
             }
             .sheet(item: $viewModel.selectedTextOverlay) { overlay in
                 EditTextView(overlay: binding(for: overlay))
+            }
+        }
+        
+        HStack(spacing: 20) {
+            Button(action: {
+                if let filtered = viewModel.filteredImage {
+                    viewModel.saveToPhotos(filtered)
+                } else if let image = viewModel.image {
+                    viewModel.saveToPhotos(image)
+                }
+            }) {
+                Label("Сохранить", systemImage: "square.and.arrow.down")
+                    .font(.headline)
+                    .padding()
+                    .background(Color.blue)
+                    .foregroundColor(.white)
+                    .cornerRadius(12)
+            }
+            
+            Button(action: {
+                showShareSheet = true
+            }) {
+                Label("Поделиться", systemImage: "square.and.arrow.up")
+                    .font(.headline)
+                    .padding()
+                    .background(Color.blue)
+                    .foregroundColor(.white)
+                    .cornerRadius(12)
+            }
+            .sheet(isPresented: $showShareSheet) {
+                if let filtered = viewModel.filteredImage {
+                    ShareSheet(items: [filtered])
+                } else if let image = viewModel.image {
+                    ShareSheet(items: [image])
+                }
             }
         }
     }
