@@ -22,7 +22,11 @@ struct MainEditorView: View {
                 Spacer()
                 
                 ZStack {
-                    if let image = viewModel.image {
+                    if let filtered = viewModel.filteredImage {
+                        Image(uiImage: filtered)
+                            .resizable()
+                            .scaledToFit()
+                    } else if let image = viewModel.image {
                         Image(uiImage: image)
                             .resizable()
                             .scaledToFit()
@@ -80,6 +84,23 @@ struct MainEditorView: View {
                 .animation(.spring(), value: viewModel.rotation)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 10) {
+                        ForEach(availableFilters) { filter in
+                            Button(action: {
+                                viewModel.selectedFilter = filter
+                                viewModel.applyFilter(filter)
+                            }) {
+                                Text(filter.displayName)
+                                    .padding(8)
+                                    .background(viewModel.selectedFilter?.id == filter.id ? Color.blue.opacity(0.3) : Color.gray.opacity(0.1))
+                                    .cornerRadius(8)
+                            }
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+                
                 Spacer()
                 
                 HStack(spacing: 15) {
@@ -102,6 +123,8 @@ struct MainEditorView: View {
                             viewModel.resetTransform()
                             viewModel.canvasView.drawing = PKDrawing()
                             viewModel.textOverlays.removeAll()
+                            viewModel.filteredImage = viewModel.image
+                            viewModel.selectedFilter = availableFilters.first
                         }) {
                             Label("Сброс", systemImage: "arrow.counterclockwise")
                         }

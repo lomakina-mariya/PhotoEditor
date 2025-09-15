@@ -8,6 +8,8 @@
 import Foundation
 import SwiftUI
 import PencilKit
+import CoreImage
+import CoreImage.CIFilterBuiltins
 
 class MainEditorViewModel: ObservableObject {
     
@@ -19,7 +21,10 @@ class MainEditorViewModel: ObservableObject {
     @Published var textOverlays: [TextOverlayModel] = []
     @Published var canvasView = PKCanvasView()
     @Published var selectedTextOverlay: TextOverlayModel? = nil
+    @Published var filteredImage: UIImage? = nil
+    @Published var selectedFilter: ImageFilter? = nil
     var hasImage: Bool { image != nil }
+    private let context = CIContext()
     
 
     func resetTransform() {
@@ -33,6 +38,24 @@ class MainEditorViewModel: ObservableObject {
     
     func updateRotation(_ angle: Angle) {
         rotation = angle
+    }
+    
+    func applyFilter(_ filter: ImageFilter) {
+        guard let image = image else { return }
+        selectedFilter = filter
+        
+        guard let ciFilter = filter.filter else {
+            filteredImage = image
+            return
+        }
+        
+        let ciImage = CIImage(image: image)
+        filter.filter?.setValue(ciImage, forKey: kCIInputImageKey)
+        
+        if let outputImage = filter.filter?.outputImage,
+           let cgImage = context.createCGImage(outputImage, from: outputImage.extent) {
+            filteredImage = UIImage(cgImage: cgImage)
+        }
     }
 }
 

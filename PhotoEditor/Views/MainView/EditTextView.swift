@@ -64,7 +64,7 @@ struct EditTextView: View {
                             Text(style.rawValue).tag(style)
                         }
                     }
-                    .pickerStyle(.segmented)
+                    .pickerStyle(.menu)
                 }
                 
             }
