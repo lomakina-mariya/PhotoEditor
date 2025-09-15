@@ -77,17 +77,19 @@ class MainEditorViewModel: ObservableObject {
         return nil
     }
     
-    func saveToPhotos(_ image: UIImage) {
+    func saveToPhotos(_ image: UIImage, completion: ((Bool) -> Void)? = nil) {
         PHPhotoLibrary.requestAuthorization { status in
-            guard status == .authorized else { return }
-            
+            guard status == .authorized else {
+                DispatchQueue.main.async {
+                    completion?(false)
+                }
+                return
+            }
             PHPhotoLibrary.shared().performChanges({
                 PHAssetChangeRequest.creationRequestForAsset(from: image)
             }) { success, error in
-                if success {
-                    print("Изображение сохранено в фотопоток ✅")
-                } else {
-                    print("Ошибка сохранения: \(error?.localizedDescription ?? "неизвестная")")
+                DispatchQueue.main.async {
+                    completion?(success)
                 }
             }
         }

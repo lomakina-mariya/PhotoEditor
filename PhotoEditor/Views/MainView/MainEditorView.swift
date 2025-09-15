@@ -10,6 +10,7 @@ import PencilKit
 
 struct MainEditorView: View {
     @StateObject private var viewModel = MainEditorViewModel()
+    @StateObject private var alertManager = AlertManager()
     private let minScale: CGFloat = 0.5
     private let maxScale: CGFloat = 3.0
     
@@ -202,14 +203,12 @@ struct MainEditorView: View {
                 EditTextView(overlay: binding(for: overlay))
             }
         }
+        .globalAlert(manager: alertManager)
+        
         
         HStack(spacing: 20) {
             Button(action: {
-                if let filtered = viewModel.filteredImage {
-                    viewModel.saveToPhotos(filtered)
-                } else if let image = viewModel.image {
-                    viewModel.saveToPhotos(image)
-                }
+                saveCurrentImage()
             }) {
                 Label("Сохранить", systemImage: "square.and.arrow.down")
                     .font(.headline)
@@ -244,6 +243,20 @@ struct MainEditorView: View {
             fatalError("Overlay not found")
         }
         return $viewModel.textOverlays[index]
+    }
+    
+    private func saveCurrentImage() {
+        guard let imageToSave = viewModel.filteredImage ?? viewModel.image else { return }
+        
+        viewModel.saveToPhotos(imageToSave) { success in
+            DispatchQueue.main.async {
+                if success {
+                    alertManager.show(title: "Готово", message: "Фото сохранено в фотопоток")
+                } else {
+                    alertManager.show(title: "Ошибка", message: "Не удалось сохранить фото")
+                }
+            }
+        }
     }
 }
 
