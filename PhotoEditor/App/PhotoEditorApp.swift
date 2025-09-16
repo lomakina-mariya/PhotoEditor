@@ -12,11 +12,13 @@ import FirebaseCore
 struct PhotoEditorApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @StateObject var appRootManager = AppRootManager()
+    @StateObject var alertManager = AlertManager()
     
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environmentObject(appRootManager)
+                .environmentObject(alertManager)
         }
     }
 }

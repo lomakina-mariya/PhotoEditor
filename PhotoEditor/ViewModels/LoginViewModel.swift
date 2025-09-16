@@ -14,11 +14,11 @@ final class LoginViewModel: ObservableObject {
     @Published var password: String = ""
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
-    @Published var isLoggedIn: Bool = false
 
-    func login() {
+    func login(completion: @escaping (Bool) -> Void) {
         guard !email.isEmpty, !password.isEmpty else {
             errorMessage = "Введите email и пароль"
+            completion(false)
             return
         }
 
@@ -27,9 +27,10 @@ final class LoginViewModel: ObservableObject {
                 isLoading = true
                 errorMessage = nil
                 _ = try await AuthService.shared.signIn(email: email, password: password)
-                isLoggedIn = true
+                completion(true)
             } catch {
                 errorMessage = error.localizedDescription
+                completion(false)
             }
             isLoading = false
         }

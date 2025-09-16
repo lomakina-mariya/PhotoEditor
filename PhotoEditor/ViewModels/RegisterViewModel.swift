@@ -17,14 +17,17 @@ final class RegisterViewModel: ObservableObject {
     @Published var errorMessage: String?
     @Published var isRegistered: Bool = false
 
-    func register() {
+    
+    func register(completion: @escaping (_ success: Bool, _ error: String?) -> Void) {
         guard !email.isEmpty, !password.isEmpty, !confirmPassword.isEmpty else {
             errorMessage = "Заполните все поля"
+            completion(false, errorMessage)
             return
         }
 
         guard password == confirmPassword else {
             errorMessage = "Пароли не совпадают"
+            completion(false, errorMessage)
             return
         }
 
@@ -33,17 +36,16 @@ final class RegisterViewModel: ObservableObject {
                 isLoading = true
                 errorMessage = nil
                 _ = try await AuthService.shared.signUp(email: email, password: password)
-                isRegistered = true
                 try await AuthService.shared.sendEmailVerification()
+                completion(true, nil)
             } catch let error as NSError {
+                var errorMessage = error.localizedDescription
                 if error.code == AuthErrorCode.emailAlreadyInUse.rawValue {
-                    print("Такой email уже используется")
-                } else {
-                    print("Ошибка: \(error.localizedDescription)")
+                    errorMessage = "Такой email уже используется"
                 }
+                completion(false, errorMessage)
             }
             isLoading = false
         }
     }
 }
-

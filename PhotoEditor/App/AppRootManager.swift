@@ -9,41 +9,34 @@ import Foundation
 import SwiftUI
 import FirebaseAuth
 
-enum AuthState {
-    case loggedIn
-    case login
-    case registration
-}
-
-class AppRootManager: ObservableObject {
-    @Published var authState: AuthState = .login
+@MainActor
+final class AppRootManager: ObservableObject {
     
-    init() {
-        checkAuthStatus()
+    enum AuthState {
+        case login
+        case registration
+        case loggedIn
+        case loading 
     }
     
-    func checkAuthStatus() {
-        if Auth.auth().currentUser != nil {
-            authState = .loggedIn
-        } else {
-            authState = .login
+    @Published var authState: AuthState = .loading
+    private var handle: AuthStateDidChangeListenerHandle?
+    
+    init() {
+        handle = Auth.auth().addStateDidChangeListener { [weak self] _, user in
+            guard let self else { return }
+            
+            if user != nil {
+                self.authState = .login
+            } else {
+                self.authState = .loading
+            }
         }
     }
     
-    func goToRegistration() {
-        authState = .registration
-    }
-    
-    func goToLogin() {
-        authState = .login
-    }
-    
-    func signOut() {
-        do {
-            try Auth.auth().signOut()
-            authState = .login
-        } catch {
-            print("Ошибка выхода: \(error.localizedDescription)")
+    deinit {
+        if let handle {
+            Auth.auth().removeStateDidChangeListener(handle)
         }
     }
 }

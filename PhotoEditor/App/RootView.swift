@@ -10,6 +10,7 @@ import SwiftUI
 
 struct RootView: View {
     @EnvironmentObject var appRootManager: AppRootManager
+    @EnvironmentObject var alertManager: AlertManager
     
     var body: some View {
         Group {
@@ -23,9 +24,12 @@ struct RootView: View {
             case .registration:
                 RegisterView()
                     .transition(.move(edge: .leading))
+            case .loading:
+                ProgressView("Загрузка...")
             }
         }
         .animation(.easeInOut, value: appRootManager.authState)
+        .globalAlert(manager: alertManager)
     }
 }
 

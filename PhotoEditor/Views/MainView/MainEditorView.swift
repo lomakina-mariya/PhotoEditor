@@ -253,7 +253,7 @@ struct MainEditorView: View {
                 if success {
                     alertManager.show(title: "Готово", message: "Фото сохранено в фотопоток")
                 } else {
-                    alertManager.show(title: "Ошибка", message: "Не удалось сохранить фото")
+                    alertManager.show(title: "❌ Ошибка", message: "Не удалось сохранить фото")
                 }
             }
         }

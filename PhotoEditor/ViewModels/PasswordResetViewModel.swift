@@ -14,23 +14,21 @@ final class PasswordResetViewModel: ObservableObject {
     @Published var errorMessage: String?
     @Published var isSent = false
 
-    func sendReset() {
+    func sendReset(completion: @escaping (Bool, String?) -> Void) {
         guard !email.isEmpty else {
-            errorMessage = "Введите email"
+            completion(false, "Введите email")
             return
         }
-
+        
         Task {
             do {
                 isLoading = true
-                errorMessage = nil
+                defer { isLoading = false }
                 try await AuthService.shared.resetPassword(email: email)
-                isSent = true
+                completion(true, nil)
             } catch {
-                errorMessage = error.localizedDescription
+                completion(false, error.localizedDescription)
             }
-            isLoading = false
         }
     }
 }
-
