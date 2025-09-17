@@ -26,6 +26,7 @@
 		5D5FBAEE2E78D04300C9BDB2 /* GlobalAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBAED2E78D04300C9BDB2 /* GlobalAlert.swift */; };
 		5D5FBB142E7A1F9F00C9BDB2 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 5D5FBB132E7A1F9F00C9BDB2 /* GoogleSignIn */; };
 		5D5FBB332E7A2C7500C9BDB2 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 5D5FBB322E7A2C7500C9BDB2 /* GoogleSignInSwift */; };
+		5D5FBB362E7A4F1700C9BDB2 /* README.md in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBB342E7A4F1000C9BDB2 /* README.md */; };
 		5DC295DF2E771E56005B3DFC /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 5DC295DE2E771E56005B3DFC /* FirebaseAuth */; };
 /* End PBXBuildFile section */
 
@@ -48,6 +49,7 @@
 		5D5FBACC2E78CEE800C9BDB2 /* ScreenArcView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenArcView.swift; sourceTree = "<group>"; };
 		5D5FBAED2E78D04300C9BDB2 /* GlobalAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalAlert.swift; sourceTree = "<group>"; };
 		5D5FBB312E7A239D00C9BDB2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5D5FBB342E7A4F1000C9BDB2 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		5DC295BC2E771538005B3DFC /* PhotoEditor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhotoEditor.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -169,6 +171,7 @@
 		5D5FBACD2E78CEE800C9BDB2 /* PhotoEditor */ = {
 			isa = PBXGroup;
 			children = (
+				5D5FBB342E7A4F1000C9BDB2 /* README.md */,
 				5D5FBB312E7A239D00C9BDB2 /* Info.plist */,
 				5D5FBB0B2E78DD2F00C9BDB2 /* Preview Content */,
 				5D5FBAC92E78CEE800C9BDB2 /* GoogleService-Info.plist */,
@@ -287,6 +290,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5D5FBAD12E78CEE800C9BDB2 /* AddTextView.swift in Sources */,
+				5D5FBB362E7A4F1700C9BDB2 /* README.md in Sources */,
 				5D5FBAD22E78CEE800C9BDB2 /* MainEditorView.swift in Sources */,
 				5D5FBAD32E78CEE800C9BDB2 /* CameraPicker.swift in Sources */,
 				5D5FBAD42E78CEE800C9BDB2 /* ShareSheet.swift in Sources */,
