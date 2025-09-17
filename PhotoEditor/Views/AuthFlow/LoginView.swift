@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import GoogleSignIn
 
 struct LoginView: View {
     @EnvironmentObject var appRootManager: AppRootManager
@@ -107,6 +108,31 @@ struct LoginView: View {
                         .shadow(radius: 2)
                 }
                 
+                
+                Button {
+                    guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+                          let rootVC = windowScene.windows.first?.rootViewController else {
+                        alertManager.show(title: "❌ Ошибка", message: "Не удалось найти presenting view controller")
+                        return
+                    }
+                    
+                    Task {
+                        let success = await viewModel.signInWithGoogle(presentingVC: rootVC)
+                        if success {
+                            appRootManager.authState = .loggedIn
+                        }
+                    }
+                } label: {
+                    HStack {
+                        Image(systemName: "globe")
+                        Text("Войти через Google")
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.blue)
+                    .foregroundColor(.white)
+                    .cornerRadius(12)
+                }
                 
                 Button("Нет аккаунта? Зарегистрироваться") {
                     appRootManager.authState = .registration

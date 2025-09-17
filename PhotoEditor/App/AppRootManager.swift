@@ -29,7 +29,7 @@ final class AppRootManager: ObservableObject {
             if user != nil {
                 self.authState = .login
             } else {
-                self.authState = .loading
+                self.authState = .login
             }
         }
     }

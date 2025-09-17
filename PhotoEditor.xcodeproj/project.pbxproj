@@ -24,6 +24,8 @@
 		5D5FBAE62E78CEE800C9BDB2 /* CustomTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBAC82E78CEE800C9BDB2 /* CustomTextField.swift */; };
 		5D5FBAE72E78CEE800C9BDB2 /* Ext+UIImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBAB02E78CEE800C9BDB2 /* Ext+UIImage.swift */; };
 		5D5FBAEE2E78D04300C9BDB2 /* GlobalAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5FBAED2E78D04300C9BDB2 /* GlobalAlert.swift */; };
+		5D5FBB142E7A1F9F00C9BDB2 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 5D5FBB132E7A1F9F00C9BDB2 /* GoogleSignIn */; };
+		5D5FBB332E7A2C7500C9BDB2 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 5D5FBB322E7A2C7500C9BDB2 /* GoogleSignInSwift */; };
 		5DC295DF2E771E56005B3DFC /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 5DC295DE2E771E56005B3DFC /* FirebaseAuth */; };
 /* End PBXBuildFile section */
 
@@ -45,6 +47,7 @@
 		5D5FBACB2E78CEE800C9BDB2 /* RectangleButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RectangleButtonView.swift; sourceTree = "<group>"; };
 		5D5FBACC2E78CEE800C9BDB2 /* ScreenArcView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenArcView.swift; sourceTree = "<group>"; };
 		5D5FBAED2E78D04300C9BDB2 /* GlobalAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalAlert.swift; sourceTree = "<group>"; };
+		5D5FBB312E7A239D00C9BDB2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		5DC295BC2E771538005B3DFC /* PhotoEditor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhotoEditor.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -101,7 +104,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5D5FBB332E7A2C7500C9BDB2 /* GoogleSignInSwift in Frameworks */,
 				5DC295DF2E771E56005B3DFC /* FirebaseAuth in Frameworks */,
+				5D5FBB142E7A1F9F00C9BDB2 /* GoogleSignIn in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -164,6 +169,7 @@
 		5D5FBACD2E78CEE800C9BDB2 /* PhotoEditor */ = {
 			isa = PBXGroup;
 			children = (
+				5D5FBB312E7A239D00C9BDB2 /* Info.plist */,
 				5D5FBB0B2E78DD2F00C9BDB2 /* Preview Content */,
 				5D5FBAC92E78CEE800C9BDB2 /* GoogleService-Info.plist */,
 				5D5FBAEF2E78D94400C9BDB2 /* App */,
@@ -219,6 +225,8 @@
 			name = PhotoEditor;
 			packageProductDependencies = (
 				5DC295DE2E771E56005B3DFC /* FirebaseAuth */,
+				5D5FBB132E7A1F9F00C9BDB2 /* GoogleSignIn */,
+				5D5FBB322E7A2C7500C9BDB2 /* GoogleSignInSwift */,
 			);
 			productName = PhotoEditor;
 			productReference = 5DC295BC2E771538005B3DFC /* PhotoEditor.app */;
@@ -250,6 +258,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				5DC295DD2E771E56005B3DFC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				5D5FBB122E7A1F9F00C9BDB2 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 5DC295BD2E771538005B3DFC /* Products */;
@@ -429,6 +438,7 @@
 				DEVELOPMENT_TEAM = VBM5FN3M6N;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PhotoEditor/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Приложение использует камеру для съемки фотографий";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Приложение использует фото для редактирования изображений";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -465,6 +475,7 @@
 				DEVELOPMENT_TEAM = VBM5FN3M6N;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PhotoEditor/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Приложение использует камеру для съемки фотографий";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Приложение использует фото для редактирования изображений";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -514,6 +525,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		5D5FBB122E7A1F9F00C9BDB2 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.0.0;
+			};
+		};
 		5DC295DD2E771E56005B3DFC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
@@ -525,6 +544,16 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		5D5FBB132E7A1F9F00C9BDB2 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5D5FBB122E7A1F9F00C9BDB2 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		5D5FBB322E7A2C7500C9BDB2 /* GoogleSignInSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5D5FBB122E7A1F9F00C9BDB2 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignInSwift;
+		};
 		5DC295DE2E771E56005B3DFC /* FirebaseAuth */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5DC295DD2E771E56005B3DFC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
