@@ -109,7 +109,7 @@ struct RegisterView: View {
                     Text("Зарегистрироваться")
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color.green)
+                        .background(Color.blue)
                         .foregroundColor(.white)
                         .cornerRadius(12)
                         .shadow(radius: 2)

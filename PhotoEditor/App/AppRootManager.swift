@@ -27,7 +27,7 @@ final class AppRootManager: ObservableObject {
             guard let self else { return }
             
             if user != nil {
-                self.authState = .login
+                self.authState = .loggedIn
             } else {
                 self.authState = .login
             }

@@ -47,6 +47,3 @@ struct AddTextView: View {
     }
 }
 
-#Preview {
-    //AddTextView(text: .constant("Текст"), onAdd: ("ggg") -> Void))
-}
